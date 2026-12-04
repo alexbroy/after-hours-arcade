@@ -43,19 +43,3 @@ Follow the prompts to call a play and decide whether to start another drive. To 
 | QA reviewer | GitHub Copilot CLI | Design, builds and syntax results → specific change request and release decision |
 
 Each role's instructions in `roles/` define its job, inputs, outputs and quality bar. The producer receives the brief and creates its plan in structured JSON so each role receives a separate assignment. Workers use shared files, and a handoff becomes visible only after the file write finishes. The developer sees the designer’s specification before building. QA sends a concrete improvement back after the first build. Later builds need an explicit approval and a passing syntax check. The producer releases the approved source unchanged. The baseline receives one prompt in a fresh directory. Its answer reaches the producer only after approval.
-
-## Evidence and submission
-
-The included `example/` was produced with separate Codex agents. Its QA agent ran the game. In a new Herdr run the launcher automatically checks Python syntax and the QA agent reviews the source; inspect the resulting game by playing it. Keep the generated run in your GitHub submission to document your two-tool Herdr session.
-
-To publish with GitHub CLI, sign in with `gh auth login`, then run these commands from the extracted folder after completing the Herdr run:
-
-```sh
-git init
-git add .
-git commit -m "Add game studio and completed Herdr run"
-gh repo create after-hours-arcade --private --source=. --push
-gh repo view --json url --jq .url
-```
-
-Give the grader access if the repository is private. The last command prints the URL to submit. If you use GitHub's web interface, upload the project contents and your completed run to a new repository.
