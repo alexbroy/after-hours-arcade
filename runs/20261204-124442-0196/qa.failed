@@ -1,0 +1,1 @@
+qa: Invalid QA verdict: I’ll verify the supplied build as `game.py` with deterministic input/RNG cases, then tie the verdict to the exact file hash and note any player-facing gap.

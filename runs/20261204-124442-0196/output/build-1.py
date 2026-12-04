@@ -1,0 +1,74 @@
+import random
+
+
+DOWN_NAMES = ("1st", "2nd", "3rd", "4th")
+
+
+def yardage(yards):
+    return f"{yards} {'yard' if yards == 1 else 'yards'}"
+
+
+def read_choice(prompt, choices, error):
+    while True:
+        choice = input(prompt).strip().upper()
+        if choice in choices:
+            return choice
+        print(error)
+
+
+def resolve_play(choice, rng):
+    if choice == "R":
+        yards = rng.randint(1, 4)
+        return yards, f"Run gains {yardage(yards)}"
+
+    if rng.random() < 0.5:
+        return 0, "Incomplete pass. No yards gained"
+
+    yards = rng.randint(3, 8)
+    return yards, f"Complete! Pass gains {yardage(yards)}"
+
+
+def play_drive(rng):
+    yards_to_goal = 10
+
+    for down in DOWN_NAMES:
+        print(f"\n{down} down, {yardage(yards_to_goal)} to goal.")
+        choice = read_choice(
+            "Choose R for Run or P for Pass: ",
+            ("R", "P"),
+            "Please enter R for Run or P for Pass",
+        )
+        gained, outcome = resolve_play(choice, rng)
+        yards_to_goal -= gained
+
+        if yards_to_goal <= 0:
+            print(f"{outcome}. You reach the goal line. Touchdown!")
+            return
+
+        print(f"{outcome}. {yardage(yards_to_goal)} to goal.")
+
+    print("The drive is over. You lose after four downs without a touchdown.")
+
+
+def main():
+    print("Fourth & Goal")
+    rng = random.Random()
+
+    try:
+        while True:
+            play_drive(rng)
+            replay = read_choice(
+                "\nPlay again? (Y/N) ",
+                ("Y", "N"),
+                "Please enter Y for Yes or N for No.",
+            )
+            if replay == "N":
+                break
+    except EOFError:
+        print()
+
+    print("Thanks for playing!")
+
+
+if __name__ == "__main__":
+    main()

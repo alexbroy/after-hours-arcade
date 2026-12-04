@@ -1,0 +1,10 @@
+SHA256 41d664ee560d272960328b6e07925f53f8532547706624ac3fafa47a3f0f8dcc
+PASS opening, gain bounds/endpoints, pass threshold, invalid input, exact fourth-down win, overshoot, fourth-down loss, replay.
+
+Ctrl-D at first play (closed stdin):
+Fourth & Goal
+
+1st down, 10 yards to goal.
+Choose R for Run or P for Pass: 
+Input ended. Drive cancelled.
+Thanks for playing!

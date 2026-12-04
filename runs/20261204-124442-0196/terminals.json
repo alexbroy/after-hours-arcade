@@ -1,0 +1,17 @@
+{
+  "workspace": "w5",
+  "panes": {
+    "producer": "w5:p1",
+    "designer": "w5:p2",
+    "developer": "w5:p3",
+    "qa": "w5:p4",
+    "baseline": "w5:p5"
+  },
+  "tools": {
+    "producer": "codex",
+    "designer": "copilot",
+    "developer": "codex",
+    "qa": "copilot",
+    "baseline": "codex"
+  }
+}

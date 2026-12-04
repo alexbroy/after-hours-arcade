@@ -1,0 +1,2 @@
+SHA256 7fcb696bb940010332f50f3ecb9ba74dfa46881f6f3bd2968a236fd5d16fb31f
+PASS opening, gain bounds/endpoints, pass threshold, invalid input, exact fourth-down win, overshoot, fourth-down loss, replay.
